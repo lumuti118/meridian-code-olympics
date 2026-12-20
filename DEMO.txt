@@ -1,0 +1,62 @@
+PROVED   Monday 21 Dec 2026 18:00 UTC
+  UTC    2026-12-21 18:00:00Z   (in 1d 14h)
+  Asia/Jakarta       2026-12-22 01:00:00 Tue
+  proof  named month 'Dec': day and month cannot be swapped
+  proof  weekday check: 2026-12-21 really is a Monday
+  proof  zone UTC = Coordinated Universal Time, fixed offset +00:00
+  proof  wall time exists exactly once in UTC (offset +00:00) 
+
+PROVED   21 Desember 2026 18.00 WIB
+  UTC    2026-12-21 11:00:00Z   (in 1d 7h)
+  Asia/Jakarta       2026-12-21 18:00:00 Mon
+  proof  named month 'Desember': day and month cannot be swapped
+  proof  zone WIB = Western Indonesian Time, fixed offset +07:00
+  proof  wall time exists exactly once in WIB (offset +07:00) 
+
+PROVED   December 21, 2026 6:00 PM America/New_York
+  UTC    2026-12-21 23:00:00Z   (in 1d 19h)
+  Asia/Jakarta       2026-12-22 06:00:00 Tue
+  proof  named month 'December': day and month cannot be swapped
+  proof  12-hour clock: 6:00 PM = 18:00
+  proof  zone America/New_York = IANA rules, daylight saving included
+  proof  wall time exists exactly once in America/New_York (offset -05:00) 
+
+PROVED   2026-12-21T18:00:00Z
+  UTC    2026-12-21 18:00:00Z   (in 1d 14h)
+  Asia/Jakarta       2026-12-22 01:00:00 Tue
+  proof  ISO 8601 date: year-month-day, no other reading exists
+  proof  zone Z = Zulu, fixed offset +00:00
+  proof  wall time exists exactly once in Z (offset +00:00) 
+
+REFUSED  01/02/2026 09:00 UTC
+  AMBIGUOUS_DATE: 1/2/2026 is 01 February in most of the world and 02 January in the United States
+  fix: Name the month, use 2026-02-01, or pass --order DMY|MDY. 
+
+REFUSED  21 Dec 2026 18:00 CST
+  AMBIGUOUS_ZONE: CST does not name one offset: it can mean Central Standard Time (UTC-6), China Standard Time (UTC+8) or Cuba Standard Time (UTC-5)
+  fix: Use an IANA name (Asia/Shanghai) or an explicit offset (UTC+8). 
+
+REFUSED  8 Mar 2026 02:30 America/New_York
+  NONEXISTENT_LOCAL_TIME: 2026-03-08 02:30:00 never happens in America/New_York: the clocks jump over it
+  fix: Pick a time before or after the daylight-saving gap, or give the instant in UTC. 
+
+REFUSED  1 Nov 2026 01:30 America/New_York
+  REPEATED_LOCAL_TIME: 2026-11-01 01:30:00 happens twice in America/New_York (05:30 UTC and 06:30 UTC) when the clocks go back
+  fix: Say which one: --fold earlier or --fold later. 
+
+REFUSED  Tuesday 21 Dec 2026 18:00 UTC
+  WEEKDAY_MISMATCH: the input says Tuesday, but 2026-12-21 is a Monday
+  fix: One of the two is a typo; I will not choose for you. 
+
+REFUSED  29 Feb 2026 12:00 UTC
+  BAD_DATE: February 2026 has 28 days, so day 29 does not exist 
+
+REFUSED  21 Dec 2026
+  MISSING_TIME: 2026-12-21 is a whole day, not an instant: a deadline at the start of it and one at the end are 24 hours apart
+  fix: Add a time, or say --date-only start|end. 
+
+PROVED   in 3 days 4 hours
+  UTC    2026-12-23 08:00:00Z   (in 3d 4h)
+  Asia/Jakarta       2026-12-23 15:00:00 Wed
+  proof  relative to now = 2026-12-20T04:00:00Z; a day here is exactly 24 hours, because the arithmetic is in UTC 
+
